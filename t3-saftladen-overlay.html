@@ -50,7 +50,6 @@
     <p class="demo">Erst mal nur gucken? <a href="#demo">Demo starten</a></p>
   </div>
 </div>
-<div id="help"></div>
 
 <script>
 /* =====================================================================
@@ -1576,9 +1575,6 @@ const NEW_NAMES = ["Glitzerfee", "Brokkolino", "NachtEule99", "Wolkenschaf", "Ka
 function startDemo() {
   syncCritters(DEMO_NAMES.map((n, i) => ({ id: "demo" + i, name: n })), true);
   [1, 4, 7, 13, 2, 25, 1].forEach((m, i) => setMonths("demo" + i, m));
-  if (!isOBS && !LIVE) document.getElementById("help").textContent = LIVE
-    ? "Demo (Live-Modus) · G = !guck · N = neuer T3-Sub"
-    : "Demo · N neuer Sub · M Farbe des Monats · C Monatsfarbe anziehen · H Hut · A Skin · G Winken · T Twerk · S Splash · D Duell · K Kuss · F Furz · R Rülps · E Ketchup · Z Tanz · I Interaktion";
   const rnd = () => pick([...roster.values()]);
   const sim = (txt, e = rnd()) => { cmdCool["a" + e.id] = 0; cmdCool["c" + e.id] = 0; cmdCool["g" + e.id] = 0; cmdCool.guckGlobal = 0; handleChat(e.id, e.name, txt, {}); };
   window.addEventListener("keydown", e => {
